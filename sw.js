@@ -1,0 +1,9 @@
+/* Chơi không cần mạng: lấy file mới trước, mất mạng thì dùng bản đã lưu. Sửa file nào cũng nhớ tăng số ở C. */
+const C = 'worldquest-8', F = ['./', 'index.html', 'style.css', 'geo.js', 'art.js', 'games.js', 'app.js', 'content/bank.js', 'content/photos.js', 'content/glossary.js', 'content/waters.js', 'content/stops.js', 'content/places.js', 'art2.js', 'content/africa.js', 'content/greece-india.js', 'content/north-america.js', 'content/south.js', 'pics.js', ...['halong', 'khuevan', 'watarun', 'floating', 'fuji', 'torii', 'gyeongbok', 'seoultower', 'eiffel', 'montsm', 'colosseum', 'pisa', 'giza', 'abusimbel', 'parthenon', 'santorini', 'mara', 'fortjesus', 'taj', 'hawa', 'liberty', 'goldengate', 'chichen', 'bellas', 'machu', 'nazca', 'cristo', 'iguazu', 'opera', 'uluru', 'cntower', 'moraine'].map(k => `photos/${k}.jpg`), 'content/vn.js', 'content/th.js', 'content/jp.js', 'content/kr.js', 'content/fr.js', 'content/it.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' }))))); });
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('worldquest-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET') return; const keep = r => { if (r.ok || r.type === 'opaque') { const k = r.clone(); caches.open(C).then(c => c.put(e.request, k)); } return r; };
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(caches.match(e.request).then(h => h || fetch(e.request).then(keep)));
+  else if (u.origin === location.origin) e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(keep).catch(() => caches.match(e.request, { ignoreSearch: true })));
+});

@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Kiểm World Quest</title><body style="margin:0"><pre id="o">đang chạy</pre><script>
+const [sz, l, half] = location.search.slice(1).split('&'), [w, h] = (sz || '375x812').split('x'); const f = document.createElement('iframe'); f.style.cssText = `width:${w}px;height:${h}px;border:0`; f.src = 'index.html?test=' + w + 'x' + h + '&' + (l || 'en') + (half ? '&half=' + half : ''); f.onload = () => { const s = f.contentDocument.createElement('script'); s.src = 'test.js'; f.contentDocument.body.append(s); const t = setInterval(() => { const R = f.contentWindow.RES; if (R) o.textContent = JSON.stringify(R, null, 1); if (R?.done) clearInterval(t); }, 100); }; document.body.append(f);
+</script>
