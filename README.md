@@ -13,8 +13,10 @@ Mở `index.html` là chơi được. Muốn cài lên điện thoại và chơi
 - `content/stops.js`: 73 nước chưa có hành trình riêng, mỗi nước một câu hỏi nhanh. `content/places.js`: tọa độ thành phố, địa danh, châu lục hiện ra khi zoom.
 - `art2.js`: hình vẽ của 10 nước thêm sau.
 - Bản đồ nằm trong `app.js`: `zoomAt`, `camTo` điều khiển máy quay, `layout` quyết định tên nào hiện ở mức zoom nào và không đè nhau. Zoom 2.1 trở lên thì nước tách thành địa danh và thành phố.
+- Trong `app.js`: `rec` gợi ý điểm đến, `INDEX` và `seek` tìm địa điểm, `dailySet` chọn đề mỗi ngày (không lặp trong 7 ngày, ưu tiên câu mới và kỹ năng yếu), `mystery` là Bí ẩn hôm nay (88 nước, manh mối tính từ tọa độ thủ đô), `lvl` chỉnh độ khó theo 10 câu gần nhất, `week` báo cáo tuần, `clean` lọc file sao lưu trước khi dùng.
+- Nhật ký chơi trong localStorage: `q` (câu đã gặp: ngày, đúng ngay hay không, số lần), `dl` (từng ngày), `rk` (20 câu gần nhất của mỗi kỹ năng). Chưa có máy chủ nên không có số liệu người dùng, tài khoản hay đồng bộ.
 - `check.js`: `node check.js` kiểm cấu trúc, `node check.js facts <thư mục lưu tạm>` đối chiếu từ khóa với bài Wikipedia.
-- `test.html?375x812&vi&a` và `&b`: máy tự chơi cả 96 nhiệm vụ, chia hai nửa cho nhanh; nửa a kiểm thêm việc chạm và zoom bản đồ. `view.html?375x812&en&home,c.JP,q.VN_FO_01`: xem nhiều màn cạnh nhau.
+- `test.html?375x812&vi&a` và `&b`: máy tự chơi cả 96 nhiệm vụ, chia hai nửa cho nhanh; `&m` kiểm chạm và zoom bản đồ; `&n` kiểm tìm kiếm, bộ lọc, đề mỗi ngày, bí ẩn, hộ chiếu, sao lưu, nhiệm vụ mở đầu. `view.html?375x812&en&home,c.JP,q.VN_FO_01`: xem nhiều màn cạnh nhau.
 
 ## Mỗi thử thách có
 `type`, `d` (độ khó 1 đến 3), `sk` (kỹ năng, bỏ trống thì theo dạng chơi), `q` (đề), `why` (giải thích), `src` (tên bài Wikipedia), `ref` (nguồn khác, nếu Wikipedia không nói tới), `chk` (từ khóa phải có trong bài), `review: 1` nếu nguồn còn cần người xem.
